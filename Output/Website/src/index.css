@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #00f5ff33 transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: #05070d;
+  color: #e8f1f8;
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 245, 255, 0.25);
+  border-radius: 4px;
+}
+
+/* Visible keyboard focus, themed */
+:focus-visible {
+  outline: 2px solid #00f5ff;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@layer components {
+  .hud-panel {
+    /* UPDATED: clip-path hata diya aur rounded-xl add kar diya taaki global rounding mil sake */
+    @apply relative bg-void-panel/60 backdrop-blur-md border border-cyan-glow/15 rounded-xl;
+  }
+
+  .hud-eyebrow {
+    @apply font-mono text-xs tracking-widest2 uppercase text-cyan-glow/70;
+  }
+
+  .btn-primary {
+    @apply font-mono uppercase text-sm tracking-widest2 px-7 py-3 border border-cyan-glow text-cyan-glow
+      hover:bg-cyan-glow hover:text-void hover:shadow-glowCyan
+      transition-all duration-300 rounded-sm;
+  }
+
+  .btn-ghost {
+    @apply font-mono uppercase text-sm tracking-widest2 px-7 py-3 border border-ink-muted/40 text-ink-muted
+      hover:border-violet-glow hover:text-violet-glow hover:shadow-glowViolet
+      transition-all duration-300 rounded-sm;
+  }
+}
+
+@layer utilities {
+  .text-glow-cyan {
+    text-shadow: 0 0 18px rgba(0, 245, 255, 0.55);
+  }
+  .text-glow-violet {
+    text-shadow: 0 0 18px rgba(157, 77, 255, 0.55);
+  }
+  .bg-grid {
+    background-size: 44px 44px;
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+}
