@@ -59,7 +59,7 @@ export const projects = [
     description:
       "A real-time satellite telemetry dashboard with sub-second data viz for a 40-person ops team.",
     tags: ["React", "WebSockets", "D3.js"],
-    video: null,
+    video:"/videos/6.mp4",
     image: null,
     liveUrl: "https://placement-prep-blond.vercel.app/",
     codeUrl: "https://github.com/Manjeet-code/placement-prep",
